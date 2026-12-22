@@ -1,6 +1,12 @@
 # Beta Bank: modelo explicável de saída de clientes (churn)
 
+> **In English:** Explainable bank churn model built with hypothesis-driven feature engineering. Logistic Regression test F1 rose from 0.4847 to 0.5967 and AUC-ROC from 0.7541 to 0.8472, close to the Random Forest reference (F1 0.6079), while keeping readable coefficients for branch managers. The notebook documents six business hypotheses, leakage-free validation, feature selection and a single final test.
+
+![F1 e AUC-ROC no teste final: LR base, LR final e Random Forest](resultados-teste.png)
+
 Projeto do Sprint 12 (Feature Engineering e Otimização de Modelos) do MBA em Data Science e IA da TripleTen, aprovado na primeira iteração da revisão. Esta versão incorpora os quatro pontos de melhoria apontados pelo revisor.
+
+Este repositório é o estudo de **feature engineering e explicabilidade**. O projeto [Analise_de_Evasao_Beta_Bank](https://github.com/derikpetiz/Analise_de_Evasao_Beta_Bank) é complementar: modelo com demonstração interativa. Código de estudo; o enunciado guiado e o dataset são do curso TripleTen.
 
 ## O problema
 
@@ -51,6 +57,8 @@ A engenharia de features levou a regressão logística de F1 0,4847 para 0,5967 
 
 Coeficientes da LR final (colunas escalonadas) que sustentam a explicação: `Age` +2,60 com `H5_idade_quadrado` −2,01 desenham a curva da idade; `H4_muitos_produtos` +1,04 é o maior empurrão isolado para a saída; `H3_inativo_meia_idade` +0,45 e `Geography_Germany` +0,37 aumentam o risco; `IsActiveMember` −0,34 reduz.
 
+Na prática, a equipe de retenção pode priorizar os clientes de maior risco e agir antes da saída, com um motivo legível para cada alerta em vez de uma caixa-preta.
+
 ## Como rodar
 
 1. Coloque o arquivo `Churn.csv` na mesma pasta do notebook (o dataset é do curso e não é redistribuído aqui).
@@ -62,6 +70,8 @@ Observação: os números acima foram obtidos no ambiente da plataforma do curso
 ## Estrutura
 
 - `main.ipynb`: notebook completo, na estrutura guiada do projeto (preparação, linha de base, hipóteses, escalonamento, seleção, ajuste, comparação, teste final e conclusões).
-- `requirements.txt`: dependências.
+- `resultados-teste.png`: gráfico de F1 e AUC-ROC no teste final.
+- `requirements.txt`: dependências com versões mínimas testadas.
+- `.gitignore`: mantém o dataset do curso e arquivos locais fora do repositório.
 
-Autor: Derik Petiz, MBA em Data Science e IA (TripleTen).
+Autor: [Derik Petiz](https://www.linkedin.com/in/derikpetiz/), MBA em Data Science e IA (TripleTen).
